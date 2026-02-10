@@ -53,6 +53,16 @@ pnpm test       # 테스트만
 pnpm typecheck  # 타입체크만
 ```
 
+## 스킬 (Skills)
+반복적인 워크플로우는 `skills/` 디렉터리에 독립 스킬로 분리되어 있습니다.
+
+| 스킬 | 경로 | 설명 |
+|------|------|------|
+| `/next` | `skills/next/SKILL.md` | 다음 작업 진행 (lessons.md 자동 참조 포함) |
+| `/validate` | `skills/validate/SKILL.md` | 전체 검증 + 품질 게이트 |
+| `/status` | `skills/status/SKILL.md` | 프로젝트 상태 요약 |
+| `/pr` | `skills/pr/SKILL.md` | PR 설명 자동 생성 |
+
 ## 참조 문서
 - 기술설계: `docs/ARCHITECTURE.md`
 - API 스펙: `docs/API.md`

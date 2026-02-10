@@ -5,20 +5,41 @@
 
 ---
 
-## 규칙
+## 기록 규칙
 
-1. 사용자가 수정을 지시하면 → 즉시 이 파일에 패턴 추가
-2. 기록 형식: `[날짜] 카테고리: 구체적 교훈`
+1. 사용자가 수정을 지시하면 → 즉시 해당 카테고리에 추가
+2. 기록 형식: `- [YYYY-MM-DD] 구체적 교훈 (관련 티켓: T#)`
 3. 모호한 교훈 금지 → "조심하기" (X) / "fetch 대신 lib/http.ts의 httpClient 사용" (O)
+4. 카테고리에 맞는 섹션에 기록. 없으면 새 섹션 생성
 
 ---
 
-## 교훈 목록
+## API
 
-<!-- 예시:
-- [2024-01-15] API: fetch 대신 프로젝트 내 lib/http.ts의 httpClient를 사용할 것
-- [2024-01-15] 스타일: className 직접 작성 금지, cn() 유틸리티 사용
-- [2024-01-16] 테스트: mocking 시 vi.mock보다 dependency injection 우선
--->
+<!-- 예: - [2024-01-15] fetch 대신 프로젝트 내 lib/http.ts의 httpClient를 사용할 것 (T1) -->
 
-(아직 없음 - 사용자 수정 지시 시 자동 기록)
+(없음)
+
+## Style
+
+<!-- 예: - [2024-01-15] className 직접 작성 금지, cn() 유틸리티 사용 (T2) -->
+
+(없음)
+
+## Testing
+
+<!-- 예: - [2024-01-16] mocking 시 vi.mock보다 dependency injection 우선 (T3) -->
+
+(없음)
+
+## Architecture
+
+(없음)
+
+## Performance
+
+(없음)
+
+## Security
+
+(없음)

@@ -12,33 +12,24 @@ your-project/
 ├── TASK.md                         # 작업 큐 (상태 관리)
 ├── skills/                         # 재사용 가능한 워크플로우 (스킬)
 │   ├── next/
-│   │   └── SKILL.md                # 다음 작업 진행 (순차적 워크플로우)
+│   │   ├── SKILL.md                # 다음 작업 진행 (순차적 워크플로우)
+│   │   └── references/
+│   │       └── ticket-quality-checklist.md  # 티켓 품질 검증 기준
 │   ├── validate/
-│   │   └── SKILL.md                # 전체 검증 + 품질 게이트
+│   │   ├── SKILL.md                # 전체 검증 + 품질 게이트
+│   │   └── references/
+│   │       └── quality-checklist.md  # 코드 품질 체크리스트
 │   ├── status/
 │   │   └── SKILL.md                # 프로젝트 상태 요약
-│   └── pr/
-│       └── SKILL.md                # PR 설명 자동 생성
+│   ├── pr/
+│   │   └── SKILL.md                # PR 설명 자동 생성
+│   └── debug/
+│       └── SKILL.md                # 구조적 디버깅 워크플로우
 ├── tasks/
-│   └── lessons.md                  # 자기 개선 기록 (세션 간 학습 누적)
+│   └── lessons.md                  # 자기 개선 기록 (카테고리별 분류)
 └── .claude/
-    ├── settings.json               # 권한/자동화 설정
-    └── commands/                   # 슬래시 명령어 (레거시 호환)
-        ├── next.md
-        ├── status.md
-        ├── validate.md
-        └── pr.md
+    └── settings.json               # 권한/자동화/훅 설정
 ```
-
-### `skills/` vs `.claude/commands/`
-
-| 항목 | `.claude/commands/` | `skills/` |
-|------|---------------------|-----------|
-| 구조 | 단일 `.md` 파일 | 폴더 단위 (`SKILL.md` + 참조 파일) |
-| 확장성 | 제한적 | `references/`, `scripts/` 하위 폴더 추가 가능 |
-| 컨텍스트 | 항상 전체 로드 | 필요할 때만 로드 (점진적 공개) |
-
-두 가지 모두 동작합니다. 기존 프로젝트는 `.claude/commands/`를 유지하고, 새 프로젝트는 `skills/`를 사용하세요.
 
 ---
 
@@ -91,10 +82,11 @@ CLAUDE.md 규칙을 따르고, TASK.md 기준으로 작업해.
 
 | 명령어 | 설명 | 스킬 경로 |
 |--------|------|-----------|
-| `/next` | 다음 작업 진행 (QUEUE → IN_PROGRESS → DONE) | `skills/next/SKILL.md` |
+| `/next` | 다음 작업 진행 (티켓 검증 + lessons 참조 + 구현) | `skills/next/SKILL.md` |
+| `/validate` | 전체 검증 (typecheck + lint + test + build + 품질 체크) | `skills/validate/SKILL.md` |
 | `/status` | 현재 프로젝트 상태 요약 | `skills/status/SKILL.md` |
-| `/validate` | 전체 검증 (typecheck + lint + test + build) | `skills/validate/SKILL.md` |
 | `/pr` | PR 설명 자동 생성 | `skills/pr/SKILL.md` |
+| `/debug` | 구조적 디버깅 (가설 수립 → 검증 → 근본 해결) | `skills/debug/SKILL.md` |
 
 ---
 
@@ -116,19 +108,22 @@ CLAUDE.md 규칙을 따르고, TASK.md 기준으로 작업해.
 ```
 Step 1: 컨텍스트 로드
   ├── TASK.md 읽기
-  ├── tasks/lessons.md 읽기 (과거 교훈 확인)
+  ├── tasks/lessons.md 읽기 (카테고리별 교훈 확인)
   └── CLAUDE.md 규칙 재확인
         ↓
 Step 2: 작업 선택
   └── IN_PROGRESS 확인 → 없으면 QUEUE 최상단 이동
         ↓
-Step 3: Plan 수립
+Step 3: 티켓 품질 검증          ← [NEW] references/ 참조
+  └── ticket-quality-checklist.md 기준으로 AC 검증
+        ↓
+Step 4: Plan 수립
   └── AC 확인 + lessons.md 교훈 반영
         ↓
-Step 4: 구현
+Step 5: 구현
   └── 단계별 구현 + 테스트
         ↓
-Step 5: 완료/막힘 처리
+Step 6~7: 완료/막힘 처리
   └── DONE 또는 BLOCKED로 이동
 ```
 
@@ -148,10 +143,22 @@ Step 5: 완료/막힘 처리
 
 Claude Code가 세션을 거듭할수록 프로젝트에 최적화됩니다:
 
-1. **사용자가 수정 지시** → Claude가 `tasks/lessons.md`에 교훈 기록
+1. **사용자가 수정 지시** → Claude가 `tasks/lessons.md`의 해당 카테고리에 교훈 기록
 2. **다음 세션 시작** → `tasks/lessons.md` 읽고 시작
-3. **`/next` 실행 시** → lessons.md를 자동 참조하여 같은 실수 방지
-4. **`/validate` 실행 시** → lessons.md 패턴과 교차 확인
+3. **`/next` 실행 시** → Step 1에서 lessons.md 강제 로드, Step 4에서 Plan에 반영
+4. **`/validate` 실행 시** → quality-checklist.md + lessons.md 교차 확인
+5. **`/debug` 실행 시** → 해결 후 lessons.md에 교훈 자동 기록
+6. **git commit 시** → lessons.md가 비어있으면 hook이 리마인더 출력
+
+### lessons.md 카테고리 구조
+```
+## API         ← API 관련 교훈
+## Style       ← 스타일/UI 관련 교훈
+## Testing     ← 테스트 관련 교훈
+## Architecture ← 아키텍처 관련 교훈
+## Performance  ← 성능 관련 교훈
+## Security    ← 보안 관련 교훈
+```
 
 ---
 
@@ -164,7 +171,8 @@ Claude Code가 세션을 거듭할수록 프로젝트에 최적화됩니다:
 | **allow** | 테스트, 빌드, git 기본 명령어 |
 
 ### 자동 훅
-- 파일 수정 후 → 자동 포맷팅 실행
+- **PostToolUse (Edit/Write)** → 자동 포맷팅 실행
+- **PreToolUse (git commit)** → lessons.md 비어있으면 리마인더 출력
 
 ---
 
@@ -191,28 +199,29 @@ Claude Code가 세션을 거듭할수록 프로젝트에 최적화됩니다:
 
 ---
 
-## 스킬 커스터마이징
+## 커스터마이징
 
 ### 새 스킬 추가
-`skills/새스킬명/SKILL.md` 파일 생성. 필요 시 하위에 `references/`나 `scripts/` 폴더를 추가하세요.
+`skills/새스킬명/SKILL.md` 파일 생성. 필요 시 `references/` 폴더를 추가하세요.
 
 ```
 skills/
 └── code-review/
-    ├── SKILL.md           # 스킬 정의
+    ├── SKILL.md           # 트리거, 실행 순서, 성공 기준 정의
     └── references/
-        └── checklist.md   # 리뷰 체크리스트
+        └── checklist.md   # 필요할 때만 로드되는 참조 자료
 ```
+
+**SKILL.md 필수 섹션:**
+- **트리거**: 언제 이 스킬이 실행되는가
+- **실행 순서**: Step별 구체적 행동
+- **성공 기준**: 완료 판단 기준
 
 ### 검증 명령어 변경
-`CLAUDE.md`의 검증 명령 섹션 수정:
-```markdown
-## 검증 명령
-pnpm validate   # 또는 yarn, npm
-```
+`CLAUDE.md`의 검증 명령 섹션 수정
 
-### 권한 수정
-`.claude/settings.json`의 deny/ask/allow 수정
+### 권한/훅 수정
+`.claude/settings.json`의 permissions 및 hooks 수정
 
 ---
 

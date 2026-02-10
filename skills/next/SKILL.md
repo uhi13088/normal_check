@@ -18,18 +18,22 @@ TASK.md를 확인하고 다음 작업을 진행합니다.
   - **있으면** -> 해당 티켓 계속 진행
   - **없으면** -> QUEUE 최상단 티켓을 IN_PROGRESS로 이동
 
-### Step 3: Plan 수립
+### Step 3: 티켓 품질 검증
+- `references/ticket-quality-checklist.md` 기준으로 현재 티켓 검증
+- AC가 부족하면 → 작업 시작 전 사용자에게 보완 요청
+
+### Step 4: Plan 수립
 - AC(Acceptance Criteria) 확인
 - 3단계 이상 또는 아키텍처 결정 필요 시 **반드시 Plan 먼저**
 - Plan이 AC를 충족하는지 스스로 검증 후 구현 시작
-- `lessons.md`의 관련 교훈이 있다면 Plan에 반영
+- `lessons.md`의 관련 카테고리(API, Style, Testing 등) 교훈을 Plan에 반영
 
-### Step 4: 구현
+### Step 5: 구현
 - 단계별로 구현
 - 각 단계마다 테스트 실행
 - 막히면 -> **즉시 멈추고 재계획** (밀어붙이지 않기)
 
-### Step 5: 완료 처리
+### Step 6: 완료 처리
 - 모든 AC 충족 + 테스트 PASS 확인
 - "Staff Engineer가 승인할 코드인가?" 자문
 - TASK.md 업데이트:
@@ -40,7 +44,7 @@ TASK.md를 확인하고 다음 작업을 진행합니다.
   ```
 - IN_PROGRESS -> DONE으로 이동
 
-### Step 6: 막힘 처리 (해당 시)
+### Step 7: 막힘 처리 (해당 시)
 - 테스트 FAIL 또는 요구사항 불명확 시
 - TASK.md에 기록:
   ```

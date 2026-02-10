@@ -16,8 +16,9 @@
 3. `pnpm test` (또는 npm test)
 4. `pnpm build` (또는 npm run build)
 
-### Step 2: lessons.md 교차 확인
-- `tasks/lessons.md`에 기록된 과거 실수 패턴 확인
+### Step 2: 품질 체크리스트 확인
+- `references/quality-checklist.md` 기준으로 코드 품질 검토
+- `tasks/lessons.md`의 각 카테고리(API, Style, Testing 등)별 교훈 확인
 - 현재 변경 사항이 과거 실수를 반복하지 않는지 검토
 
 ### Step 3: 결과 요약

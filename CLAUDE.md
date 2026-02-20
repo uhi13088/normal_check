@@ -45,6 +45,8 @@
 - `.env`, `secrets/` 읽기/수정 금지
 - 대규모 리팩토링 금지 (필요시 티켓 분리)
 - 테스트 없이 완료 처리 금지
+- **DB/API 작업 시 `docs/SCHEMA.md`, `docs/API_CONTRACTS.md` 확인 없이 진행 금지**
+- **스키마/API 불일치 발견 시 임의 수정 금지 → 사용자 확인 후 진행**
 
 ## 검증 명령
 ```bash
@@ -64,8 +66,12 @@ pnpm typecheck  # 타입체크만
 | `/status` | `skills/status/SKILL.md` | 프로젝트 상태 요약 |
 | `/pr` | `skills/pr/SKILL.md` | PR 설명 자동 생성 |
 | `/debug` | `skills/debug/SKILL.md` | 구조적 디버깅 (가설 수립 → 검증 → 근본 해결) |
+| `/sync-check` | `skills/sync-check/SKILL.md` | DB 스키마 / API 불일치 감지 |
 
 ## 참조 문서
 - 기술설계: `docs/ARCHITECTURE.md`
 - API 스펙: `docs/API.md`
 - 교훈 기록: `tasks/lessons.md`
+- **DB 스키마 현황: `docs/SCHEMA.md`** ← DB 작업 전 필독
+- **API 계약 명세: `docs/API_CONTRACTS.md`** ← API 작업 전 필독
+- **스키마 변경 이력: `docs/CHANGELOG_SCHEMA.md`**

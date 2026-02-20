@@ -16,12 +16,19 @@
 3. `pnpm test` (또는 npm test)
 4. `pnpm build` (또는 npm run build)
 
-### Step 2: 품질 체크리스트 확인
+### Step 2: 스키마/API 동기화 확인
+DB 또는 API 관련 변경이 있었다면:
+- `docs/SCHEMA.md` vs `prisma/schema.prisma` 불일치 여부 확인
+- `docs/API_CONTRACTS.md` vs 실제 라우터 불일치 여부 확인
+- 불일치 발견 시 → 완료 처리 금지, 사용자에게 보고
+- 의심스러우면 `/sync-check` 스킬 실행
+
+### Step 3: 품질 체크리스트 확인
 - `references/quality-checklist.md` 기준으로 코드 품질 검토
 - `tasks/lessons.md`의 각 카테고리(API, Style, Testing 등)별 교훈 확인
 - 현재 변경 사항이 과거 실수를 반복하지 않는지 검토
 
-### Step 3: 결과 요약
+### Step 4: 결과 요약
 
 ## 출력 형식
 ```
@@ -46,4 +53,5 @@
 
 ## 성공 기준
 - 4개 항목 모두 PASS
+- 스키마/API 동기화 확인 완료
 - lessons.md 교차 확인 완료

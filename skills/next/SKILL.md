@@ -12,6 +12,7 @@ TASK.md를 확인하고 다음 작업을 진행합니다.
 1. `TASK.md` 읽기 - 현재 상태 파악
 2. `tasks/lessons.md` 읽기 - 과거 교훈 확인 (같은 실수 방지)
 3. `CLAUDE.md` 규칙 재확인
+4. DB/API 작업이 포함된 티켓이면 → `docs/SCHEMA.md`, `docs/API_CONTRACTS.md` 읽기
 
 ### Step 2: 작업 선택
 - IN_PROGRESS에 티켓이 있는가?
@@ -66,3 +67,4 @@ TASK.md를 확인하고 다음 작업을 진행합니다.
 - 테스트 PASS
 - TASK.md 상태 업데이트 완료
 - lessons.md 교훈이 반영됨
+- DB/API 변경 시 docs/ 문서 동기화 완료

@@ -55,9 +55,7 @@
             "command": "pnpm run format --write . 2>/dev/null || npm run format --write . 2>/dev/null || true"
           }
         ]
-      }
-    ],
-    "PreToolUse": [
+      },
       {
         "matcher": "Bash",
         "hooks": [
